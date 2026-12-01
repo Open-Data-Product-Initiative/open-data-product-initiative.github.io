@@ -25,6 +25,9 @@
         const image = element('img'); image.src = member.photo; image.alt = member.name; image.loading = 'lazy'; card.append(image);
       }
       const paragraph = element('p'); paragraph.append(element('strong', member.name), document.createElement('br'), document.createTextNode(member.title || member.description || ''));
+      if (member.organization && !(member.title || '').includes(member.organization)) {
+        paragraph.append(document.createElement('br'), document.createTextNode(member.organization));
+      }
       card.append(paragraph);
       if (member.profile && member.profile.startsWith('https://')) {
         const wrapper = element('div', '', 'icon-linkedin'); const link = element('a');
